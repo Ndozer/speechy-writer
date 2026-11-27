@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speechy Writer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            color: #1f2937;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            width: 100%;
+            max-width: 520px;
+            padding: 40px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(31, 41, 55, 0.09);
+            gap: 20%;
+        }
+        h1 {
+            margin: 0 0 12px;
+            color: #111827;
+            font-size: clamp(1.8rem, 5vw, 2.25rem);
+        }
+        .intro {
+            margin: 0 0 28px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .action-link {
+            display: flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
+            padding: 14px 20px;
+            background: #dc2626;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+        }
+        .action-link:hover,
+        .action-link:focus-visible {
+            background: #b91c1c;
+            box-shadow: 0 6px 16px rgba(185, 28, 28, 0.2);
+            transform: translateY(-1px);
+        }
+        .action-link:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #fca5a5;
+            outline-offset: 3px;
+        }
+        .results-box {
+            width: 100%;
+            max-width: 520px;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(31, 41, 55, 0.07);
+        }
+        .results-box h2 {
+            margin: 0 0 12px;
+            color: #111827;
+            font-size: 1.1rem;
+        }
+        p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Speechy Writer</h1>
+        
+        <p class="intro">Turn class and lecture audio into clear notes. Choose how you want to get started.</p>
+        <a class="action-link" href="{{ url_for('record') }}">Record</a>
+        <a class="action-link" href="{{ url_for('upload') }}">Upload Audio</a>
+    </div>
+
+    {% if results %}
+    <div class="results-box">
+        <h2>Generated Notes:</h2>
+        <p>{{ results }}</p>
+    </div>
+    {% endif %}
+
+</body>
+</html>

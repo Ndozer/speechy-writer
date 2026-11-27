@@ -1,0 +1,4 @@
+# On Windows, use Python 3.14 or earlier; ONNX Runtime currently has no Python 3.15 wheel.
+Flask>=3.1,<4
+faster-whisper>=1.1,<2
+av>=11,<19
