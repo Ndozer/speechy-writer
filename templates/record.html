@@ -130,6 +130,23 @@
             font-weight: 600;
         }
 
+        .export-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .export-actions button {
+            min-height: 42px;
+            padding: 10px 16px;
+            background: #2563eb;
+        }
+
+        .export-actions button:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
         .back-link {
             display: inline-block;
             margin-top: 20px;
@@ -148,6 +165,10 @@
         <section id="transcriptSection" hidden>
             <h2>Transcript</h2>
             <p id="transcript" aria-live="off"></p>
+            <div class="export-actions" aria-label="Transcript downloads">
+                <button type="button" id="downloadDocx">Download Word</button>
+                <button type="button" id="downloadPdf">Download PDF</button>
+            </div>
         </section>
         <audio id="playback" controls hidden></audio>
         <p><a id="download" hidden>Download recording</a></p>
@@ -164,6 +185,8 @@
         const download = document.getElementById("download");
         const transcriptSection = document.getElementById("transcriptSection");
         const transcript = document.getElementById("transcript");
+        const downloadDocx = document.getElementById("downloadDocx");
+        const downloadPdf = document.getElementById("downloadPdf");
 
         let recorder;
         let stream;
@@ -242,6 +265,13 @@
                     if (event.data.size > 0) {
                         chunks.push(event.data);
                     }
+                });
+
+                downloadDocx.addEventListener("click", () => {
+                    window.exportTranscript("docx", transcript.textContent, status);
+                });
+                downloadPdf.addEventListener("click", () => {
+                    window.exportTranscript("pdf", transcript.textContent, status);
                 });
                 recorder.addEventListener("stop", () => {
                     cancelAnimationFrame(animationFrame);

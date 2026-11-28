@@ -136,6 +136,23 @@
             color: #64748b;
             text-decoration: none;
         }
+
+        .export-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .export-actions button {
+            min-height: 42px;
+            padding: 10px 16px;
+            background: #2563eb;
+        }
+
+        .export-actions button:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
     </style>
 </head>
 <body>
@@ -149,6 +166,10 @@
         </form>
         <p id="status" role="status" aria-live="polite">Your transcript will appear here.</p>
         <p id="transcript" aria-live="off"></p>
+        <div class="export-actions" aria-label="Transcript downloads">
+            <button type="button" id="downloadDocx">Download Word</button>
+            <button type="button" id="downloadPdf">Download PDF</button>
+        </div>
         <a class="back-link" href="{{ url_for('home') }}">Back to home</a>
     </main>
     <script src="{{ url_for('static', filename='audio.js') }}"></script>
@@ -158,6 +179,8 @@
         const status = document.getElementById('status');
         const transcript = document.getElementById('transcript');
         const submitButton = uploadForm.querySelector('button[type="submit"]');
+        const downloadDocx = document.getElementById('downloadDocx');
+        const downloadPdf = document.getElementById('downloadPdf');
 
         uploadForm.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -173,6 +196,13 @@
             } finally {
                 submitButton.disabled = false;
             }
+        });
+
+        downloadDocx.addEventListener('click', () => {
+            window.exportTranscript('docx', transcript.textContent, status);
+        });
+        downloadPdf.addEventListener('click', () => {
+            window.exportTranscript('pdf', transcript.textContent, status);
         });
     </script>
 </body>
